@@ -2,7 +2,7 @@
 
 **Project:** Hotel Booking Demand Analytics | Power BI  
 **Decision:** Retain the deduplicated analytical dataset, with an explicit limitation and raw-data sensitivity comparison.  
-**Source files:** `hotel_bookings.csv` (original), `hotel_bookings_clean.csv` (cleaned), `hotel_bookings_final.csv` (report-ready).
+**Source files:** `hotel_bookings_raw.csv` (original), `hotel_bookings_clean.csv` (report-ready).
 
 ## 1. Issue and identification method
 
@@ -69,12 +69,12 @@ The outlier and negative ADR exclusions are separate analytical decisions, not d
 
 ## 7. Reproducibility
 
-The following Python code reproduces the exact-duplicate identification step (not the entire cleaning pipeline):
+The following Python code reproduces the exact-duplicate identification step. The full reproducible pipeline is in [prepare_data.py](../scripts/prepare_data.py); [validate_data.py](../scripts/validate_data.py) rebuilds and compares every value against the committed cleaned CSV.
 
 ```python
 import pandas as pd
 
-df = pd.read_csv("hotel_bookings.csv")
+df = pd.read_csv("hotel_bookings_raw.csv")
 duplicate_mask = df.duplicated(keep="first")
 duplicate_count = int(duplicate_mask.sum())
 df_deduplicated = df.loc[~duplicate_mask].copy()
